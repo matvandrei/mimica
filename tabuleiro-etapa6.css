@@ -1,0 +1,69 @@
+.tabuleiro .casa.curva { border-radius: 22px; }
+.tabuleiro .casa-numero { font-size: clamp(10px, 1vw, 15px); font-weight: 800; line-height: 1.15; }
+.tabuleiro .casa-icone  { font-size: clamp(12px, 1.4vw, 20px); line-height: 1.1; }
+.tabuleiro .inicio .casa-icone,
+.tabuleiro .fim .casa-icone { font-size: clamp(9px, .85vw, 12px); font-weight: bold; }
+
+.tabuleiro .pecas-casa {
+    position: absolute;
+    left: 2px;
+    right: 2px;
+    bottom: 1px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    z-index: 3;
+}
+
+.tabuleiro .peca {
+    width: clamp(8px, 1.2vw, 14px);
+    height: clamp(8px, 1.2vw, 14px);
+    border: 2px solid white;
+    border-radius: 50%;
+    box-shadow: 0 2px 4px rgba(0,0,0,.6);
+}
+
+.tabuleiro .casa-atual {
+    z-index: 2;
+    border-color: #fff;
+    box-shadow:
+        0 0 0 2px rgba(253,230,138,.7),
+        0 0 20px rgba(250,204,21,.75),
+        inset 0 2px 0 rgba(255,255,255,.2);
+}
+
+.tabuleiro .peca-ativa { animation: pecaSaltando .31s ease-out both; }
+
+@keyframes pecaSaltando {
+    0%   { transform: translateY(-9px) scale(1.32); }
+    65%  { transform: translateY(1px) scale(.96); }
+    100% { transform: translateY(0) scale(1); }
+}
+
+@media (max-width: 850px) {
+    .tabuleiro { min-height: 440px; grid-template-rows: repeat(8, minmax(42px, 1fr)); }
+}
+
+@media (max-width: 600px) {
+    .tabuleiro {
+        min-height: 315px;
+        grid-template-columns: repeat(9, minmax(0, 1fr));
+        grid-template-rows: repeat(8, minmax(33px, 1fr));
+        gap: 2px;
+        padding: 6px;
+    }
+    .tabuleiro .casa { border-width: 1px; border-radius: 6px; padding: 2px 0 10px; }
+    .tabuleiro .casa.curva { border-radius: 10px; }
+    .tabuleiro .casa-numero { font-size: 9px; }
+    .tabuleiro .casa-icone { font-size: 11px; }
+    .tabuleiro .inicio .casa-icone,
+    .tabuleiro .fim .casa-icone { font-size: 7px; }
+    .tabuleiro .pecas-casa { gap: 1px; bottom: 0; }
+    .tabuleiro .peca { width: 8px; height: 8px; border-width: 1px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tabuleiro .peca-ativa { animation: none; }
+}

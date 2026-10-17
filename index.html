@@ -1,0 +1,266 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Japax Lendario</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="tabuleiro-etapa6.css">
+    <script src="cartas.js" defer></script>
+    <script src="script.js" defer></script>
+</head>
+<body>
+    
+<!-- JANELA DE CONFIGURAÇÃO DAS EQUIPES -->
+
+<div class="modal-equipes" id="modal-equipes" hidden>
+
+    <section
+        class="janela-equipes"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="titulo-editor-equipes"
+    >
+
+        <div class="editor-cabecalho">
+
+            <h2 id="titulo-editor-equipes">
+                👥 Configurar Equipes
+            </h2>
+
+            <button
+                type="button"
+                id="fechar-editor-equipes"
+                aria-label="Fechar janela"
+            >
+                ✕
+            </button>
+
+        </div>
+
+        <p class="editor-descricao">
+            Escolha os nomes e as cores das equipes.
+            São permitidas de 2 a 6 equipes.
+        </p>
+
+        <form id="form-equipes">
+
+            <div id="campos-equipes"></div>
+
+            <p
+                id="aviso-editor-equipes"
+                role="alert"
+            ></p>
+
+            <button
+                type="button"
+                id="adicionar-equipe-editor"
+            >
+                + Adicionar Equipe
+            </button>
+
+            <div class="editor-acoes">
+
+                <button
+                    type="button"
+                    id="cancelar-editor-equipes"
+                >
+                    Cancelar
+                </button>
+
+                <button
+                    type="submit"
+                    id="salvar-equipes"
+                >
+                    Salvar Equipes
+                </button>
+            </div>
+        </form>
+    </section>
+</div>
+    <!-- CABEÇALHO -->
+    <header class="cabecalho">
+        <div class="logo">
+            <h1>🎭 Jogo <span>da Mimica</span></h1>
+        </div>
+        <nav class="menu">
+            <button type="button" id="menu-jogo">🎮 Jogo</button>
+            <button type="button" id="menu-cartas">🃏 Cartas</button>
+            <button type="button" id="menu-regras">📖 Regras</button>
+            <button type="button" id="menu-config">⚙️ Configurações</button>
+        </nav>
+    </header>
+    <main class="container">
+        <section class="game-layout">
+            <!-- PAINEL DAS EQUIPES -->
+            <aside class="painel-equipes">
+                <div class="titulo-painel">
+                    <h2>👥 Equipes</h2>
+                    <button type="button" id="adicionar-equipe">+</button>
+                </div>
+                <div class="lista-equipes" id="lista-equipes">
+                    <div class="equipe equipe-roxa ativa">
+                        <h3>🟣 Equipe Roxa</h3>
+                        <p>Casa: <span>0</span></p>
+                        <small>● Vez da equipe</small>
+                    </div>
+                    <div class="equipe equipe-azul">
+                        <h3>🔵 Equipe Azul</h3>
+                        <p>Casa: <span>0</span></p>
+                    </div>
+                    <div class="equipe equipe-vermelha">
+                        <h3>🔴 Equipe Vermelha</h3>
+                        <p>Casa: <span>0</span></p>
+                    </div>
+                    <div class="equipe equipe-verde">
+                        <h3>🟢 Equipe Verde</h3>
+                        <p>Casa: <span>0</span></p>
+                    </div>
+                </div>
+                <button type="button" id="editar-equipes">✏️ Editar Equipes</button>
+            </aside>
+            <!-- ÁREA CENTRAL -->
+            <div class="area-central">
+                <!-- TABULEIRO -->
+                <section class="painel-tabuleiro">
+                    <div class="titulo-painel">
+                        <h2>🏁 Tabuleiro</h2>
+                        <p>Primeiro a chegar ao final vence!</p>
+                    </div>
+                    <div class="tabuleiro" id="tabuleiro">
+                        <!--
+                            As 40 casas serão criadas
+                            automaticamente pelo JavaScript.
+                        -->
+                    </div>
+                </section>
+                <!-- INFORMAÇÕES DA PARTIDA -->
+                <section class="painel-partida">
+                    <div class="turno-atual">
+                        <h2>🎯 Turno Atual</h2>
+                        <h3 id="nome-equipe-atual">
+                            Equipe Roxa
+                        </h3>
+                        <p id="numero-rodada">
+                            Rodada 1
+                        </p>
+                        <p id="mensagem-turno">
+                            Sorteie uma carta para começar!
+                        </p>
+                    </div>
+                </section>
+            </div>
+            <!-- PAINEL DE CONTROLES -->
+            <aside class="painel-controles">
+                <!-- CARTA DE MÍMICA -->
+                <section class="painel-carta">
+                    <div class="titulo-painel">
+                        <h2>🃏 Carta de Mímica</h2>
+                    </div>
+                    <div class="carta" id="carta">
+                        <div class="categoria-carta">
+                            <h3 id="categoria-carta">
+                                Carta surpresa
+                            </h3>
+                        </div>
+                        <div class="conteudo-carta">
+                            <p>FAÇA A MÍMICA DE:</p>
+                            <h2 id="palavra-carta">
+                                ???
+                            </h2>
+                            <span id="dificuldade-carta">
+                                Dificuldade: ???
+                            </span>
+                        </div>
+                        <p class="aviso-carta">
+                            🔇 Não fale nem faça sons!
+                        </p>
+                    </div>
+                    <div class="botoes-carta">
+                        <button type="button" id="nova-carta">
+                            🔄 Nova Carta
+                        </button>
+                        <button type="button" id="revelar-carta" disabled>
+                            👁️ Revelar
+                        </button>
+                    </div>
+                </section>
+                <!-- CRONÔMETRO -->
+                <section class="painel-tempo">
+                    <h2>⏱️ Tempo da Rodada</h2>
+                    <div class="cronometro">
+                        <span id="tempo">01:00</span>
+                        <p>Tempo restante</p>
+                    </div>
+                    <div class="controles-tempo">
+                        <button type="button" id="iniciar-tempo">
+                            ▶️
+                        </button>
+                        <button type="button" id="pausar-tempo">
+                            ⏸️
+                        </button>
+                        <button type="button" id="reiniciar-tempo">
+                            🔄
+                        </button>
+                    </div>
+                </section>
+                <!-- DADO -->
+                <section class="painel-dado">
+                    <h2>🎲 Dado</h2>
+                    <div class="dado" id="dado">
+                        <span id="resultado-dado">?</span>
+                    </div>
+                    <button type="button" id="lancar-dado" disabled>
+                        🎲 Lançar Dado
+                    </button>
+                </section>
+                <!-- RESULTADO DA RODADA -->
+                <section class="resultado-rodada">
+                    <button type="button" id="acertou" disabled>
+                        ✅ Acertou!
+                    </button>
+                    <button type="button" id="errou" disabled>
+                        ❌ Errou!
+                    </button>
+                </section>
+            </aside>
+        </section>
+        <!-- PARTE INFERIOR -->
+        <section class="painel-inferior">
+            <!-- CATEGORIAS -->
+            <div class="categorias">
+                <h2>📚 Categorias das Cartas</h2>
+                <div class="lista-categorias">
+                    <div class="categoria filmes">
+                        <h3>🎬 Filmes e Séries</h3>
+                    </div>
+                    <div class="categoria personagens">
+                        <h3>🎭 Personagens</h3>
+                    </div>
+                    <div class="categoria acoes">
+                        <h3>🏃 Ações</h3>
+                    </div>
+                    <div class="categoria animais">
+                        <h3>🐾 Animais</h3>
+                    </div>
+                    <div class="categoria objetos">
+                        <h3>📦 Objetos e Situações</h3>
+                    </div>
+                </div>
+            </div>
+            <!-- HISTÓRICO -->
+            <div class="historico">
+                <h2>📜 Últimas Ações</h2>
+                <ul id="lista-historico">
+                    <li>
+                        🎮 Partida iniciada!
+                    </li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+</body>
+</html>

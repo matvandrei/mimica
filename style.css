@@ -1,0 +1,1117 @@
+
+/* =====================================
+   CONFIGURAÇÕES GERAIS
+===================================== */
+
+:root {
+    --fundo: #080d24;
+    --painel: #111a38;
+    --painel-claro: #192447;
+    --borda: #283762;
+
+    --roxo: #7c3aed;
+    --azul: #2563eb;
+    --rosa: #ec4899;
+    --verde: #22c55e;
+    --vermelho: #ef4444;
+
+    --texto: #f8faff;
+    --texto-secundario: #aab9df;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--texto);
+
+    background:
+        radial-gradient(
+            ellipse at 50% 0%,
+            #1c2058 0%,
+            transparent 55%
+        ),
+        var(--fundo);
+}
+
+button {
+    font-family: inherit;
+    color: inherit;
+    border: none;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+button:hover:not(:disabled) {
+    filter: brightness(1.15);
+}
+
+button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+button:focus-visible {
+    outline: 3px solid #93c5fd;
+    outline-offset: 3px;
+}
+
+/* =====================================
+   HEADER
+===================================== */
+
+.cabecalho {
+    min-height: 95px;
+    padding: 20px 4%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+
+    background: rgba(8, 13, 36, 0.9);
+    border-bottom: 1px solid var(--borda);
+}
+
+.logo h1 {
+    font-size: 30px;
+    white-space: nowrap;
+}
+
+.logo span {
+    color: #a855f7;
+}
+
+.menu {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.menu button {
+    padding: 13px 18px;
+    border-radius: 12px;
+    background: transparent;
+    color: var(--texto-secundario);
+    font-weight: bold;
+}
+
+.menu button:hover {
+    background: #202d55;
+    color: white;
+}
+
+#menu-jogo {
+    background: linear-gradient(135deg, #5524c4, #7c3aed);
+    color: white;
+}
+
+/* =====================================
+   LAYOUT PRINCIPAL
+===================================== */
+
+.container {
+    width: 95%;
+    max-width: 1600px;
+    margin: 30px auto 60px;
+}
+
+.game-layout {
+    display: grid;
+    grid-template-columns: 250px minmax(0, 1fr) 325px;
+    align-items: start;
+    gap: 20px;
+}
+
+.area-central {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* =====================================
+   ESTILO PADRÃO DOS PAINÉIS
+===================================== */
+
+.painel-equipes,
+.painel-tabuleiro,
+.painel-partida,
+.painel-carta,
+.painel-tempo,
+.painel-dado,
+.categorias,
+.historico {
+    background: rgba(17, 26, 56, 0.95);
+    border: 1px solid var(--borda);
+    border-radius: 18px;
+    padding: 20px;
+
+    box-shadow:
+        0 12px 30px rgba(0, 0, 0, 0.18);
+}
+
+.titulo-painel {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+
+    margin-bottom: 20px;
+}
+
+.titulo-painel h2,
+.painel-tempo h2,
+.painel-dado h2,
+.categorias h2,
+.historico h2 {
+    font-size: 18px;
+}
+
+.titulo-painel p {
+    font-size: 12px;
+    color: var(--texto-secundario);
+}
+
+/* =====================================
+   EQUIPES
+===================================== */
+
+.painel-equipes {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.painel-equipes .titulo-painel {
+    margin-bottom: 2px;
+}
+
+#adicionar-equipe {
+    background: #26376b;
+    border: 1px solid #455b9c;
+    border-radius: 10px;
+    width: 34px;
+    height: 34px;
+    font-size: 24px;
+}
+
+.lista-equipes {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.equipe {
+    padding: 16px 13px;
+    border-radius: 12px;
+    border: 1px solid #293862;
+    background: #151f40;
+    border-left: 4px solid transparent;
+}
+
+.equipe h3 {
+    font-size: 15px;
+    margin-bottom: 8px;
+}
+
+.equipe p {
+    font-size: 13px;
+    color: var(--texto-secundario);
+}
+
+.equipe small {
+    display: block;
+    margin-top: 8px;
+    color: #4ade80;
+}
+
+.equipe-roxa {
+    border-left-color: #a855f7;
+}
+
+.equipe-azul {
+    border-left-color: #3b82f6;
+}
+
+.equipe-vermelha {
+    border-left-color: #ef4444;
+}
+
+.equipe-verde {
+    border-left-color: #22c55e;
+}
+
+.equipe.ativa {
+    border-color: #a855f7;
+    background: #251747;
+
+    box-shadow:
+        0 0 18px rgba(168, 85, 247, 0.25);
+}
+
+#editar-equipes {
+    margin-top: 15px;
+    padding: 14px;
+
+    border-radius: 10px;
+    border: 1px solid #40528b;
+    background: #1c2a51;
+}
+
+/* =====================================
+   TABULEIRO
+===================================== */
+
+.painel-tabuleiro {
+    overflow: hidden;
+}
+
+.tabuleiro {
+    min-height: 410px;
+    padding: 15px;
+
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    grid-template-rows: repeat(5, minmax(65px, 1fr));
+    gap: 7px;
+
+    background:
+        radial-gradient(
+            circle at center,
+            #252051 0%,
+            #101936 75%
+        );
+
+    border-radius: 14px;
+    border: 1px solid #344375;
+}
+
+/* Mensagem enquanto não temos JavaScript */
+
+.tabuleiro:empty::before {
+    content: "🎲 O tabuleiro será gerado pelo JavaScript";
+    grid-column: 1 / -1;
+    grid-row: 1 / -1;
+    align-self: center;
+    justify-self: center;
+
+    color: var(--texto-secundario);
+    text-align: center;
+    padding: 20px;
+}
+
+/* Casas que serão criadas pelo JavaScript */
+
+.casa {
+    min-width: 0;
+    min-height: 55px;
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+
+    border-radius: 10px;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+
+    font-size: 13px;
+    font-weight: bold;
+
+    transition: transform 0.25s ease;
+}
+
+.casa:hover {
+    transform: translateY(-3px);
+    z-index: 2;
+}
+
+.casa.filmes {
+    background: #2258cd;
+}
+
+.casa.personagens {
+    background: #7629b9;
+}
+
+.casa.acoes {
+    background: #db6217;
+}
+
+.casa.animais {
+    background: #078a9e;
+}
+
+.casa.objetos {
+    background: #cb2576;
+}
+
+.casa.inicio {
+    background: #15803d;
+}
+
+.casa.fim {
+    background: #ca8a04;
+}
+
+.pecas-casa {
+    display: flex;
+    gap: 3px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.peca {
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+
+    border: 2px solid white;
+
+    box-shadow:
+        0 2px 6px rgba(0, 0, 0, 0.5);
+}
+
+/* =====================================
+   TURNO ATUAL
+===================================== */
+
+.turno-atual {
+    text-align: center;
+}
+
+.turno-atual h2 {
+    font-size: 17px;
+    margin-bottom: 12px;
+}
+
+#nome-equipe-atual {
+    color: #c084fc;
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+#numero-rodada {
+    font-size: 14px;
+    color: #93c5fd;
+    margin-bottom: 8px;
+}
+
+#mensagem-turno {
+    color: var(--texto-secundario);
+    font-size: 14px;
+}
+
+/* =====================================
+   CONTROLES LATERAIS
+===================================== */
+
+.painel-controles {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* =====================================
+   CARTA DE MÍMICA
+===================================== */
+
+.carta {
+    overflow: hidden;
+    border-radius: 16px;
+
+    background: linear-gradient(
+        145deg,
+        #7e22ce,
+        #db2777
+    );
+
+    padding: 12px;
+}
+
+.categoria-carta {
+    padding: 13px;
+    text-align: center;
+}
+
+.categoria-carta h3 {
+    text-transform: uppercase;
+    font-size: 14px;
+}
+
+.conteudo-carta {
+    min-height: 180px;
+    padding: 25px 15px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+
+    border-radius: 13px;
+    background: #f6f5ff;
+    color: #121a39;
+    text-align: center;
+}
+
+.conteudo-carta p {
+    font-size: 12px;
+    font-weight: bold;
+}
+
+#palavra-carta {
+    font-size: clamp(24px, 3vw, 34px);
+    overflow-wrap: anywhere;
+}
+
+#dificuldade-carta {
+    background: #fde68a;
+    color: #713f12;
+
+    padding: 8px 13px;
+    border-radius: 25px;
+
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.aviso-carta {
+    text-align: center;
+    padding: 15px 5px 5px;
+    font-size: 12px;
+}
+
+.botoes-carta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.botoes-carta button {
+    padding: 13px 8px;
+    border-radius: 10px;
+    font-weight: bold;
+    font-size: 12px;
+}
+
+#nova-carta {
+    background: linear-gradient(
+        135deg,
+        #5b21b6,
+        #7c3aed
+    );
+}
+
+#revelar-carta {
+    background: #26355d;
+    border: 1px solid #42548f;
+}
+
+/* =====================================
+   CRONÔMETRO
+===================================== */
+
+.painel-tempo {
+    text-align: center;
+}
+
+.cronometro {
+    width: 190px;
+    height: 190px;
+    margin: 25px auto;
+
+    border-radius: 50%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    background:
+        radial-gradient(
+            circle at center,
+            #111a38 66%,
+            transparent 68%
+        ),
+        conic-gradient(
+            #8b5cf6 100%,
+            #2d3565 0%
+        );
+
+    box-shadow:
+        0 0 28px rgba(124, 58, 237, 0.2);
+}
+
+#tempo {
+    font-size: 48px;
+    font-weight: bold;
+    font-variant-numeric: tabular-nums;
+}
+
+.cronometro p {
+    margin-top: 5px;
+    font-size: 13px;
+    color: var(--texto-secundario);
+}
+
+.controles-tempo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.controles-tempo button {
+    width: 53px;
+    height: 48px;
+
+    background: #202d56;
+    border: 1px solid #40528b;
+    border-radius: 10px;
+
+    font-size: 18px;
+}
+
+/* =====================================
+   DADO
+===================================== */
+
+.painel-dado {
+    text-align: center;
+}
+
+.dado {
+    width: 115px;
+    height: 115px;
+    margin: 24px auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 20px;
+
+    background: linear-gradient(
+        135deg,
+        #f8fafc,
+        #bdc5ff
+    );
+
+    box-shadow:
+        0 0 25px rgba(124, 58, 237, 0.4),
+        5px 7px 0 #7178b6;
+
+    transform: rotate(-7deg);
+}
+
+#resultado-dado {
+    font-size: 68px;
+    font-weight: bold;
+    color: #192047;
+}
+
+#lancar-dado {
+    width: 100%;
+    padding: 16px;
+
+    background: linear-gradient(
+        135deg,
+        #2563eb,
+        #7c3aed
+    );
+
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+/* =====================================
+   ACERTO E ERRO
+===================================== */
+
+.resultado-rodada {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.resultado-rodada button {
+    padding: 16px 8px;
+    border-radius: 12px;
+    font-weight: bold;
+}
+
+#acertou {
+    background: #064e3b;
+    border: 1px solid var(--verde);
+    color: #86efac;
+}
+
+#errou {
+    background: #4c1424;
+    border: 1px solid var(--vermelho);
+    color: #fca5a5;
+}
+
+/* =====================================
+   PARTE INFERIOR
+===================================== */
+
+.painel-inferior {
+    margin-top: 20px;
+
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 20px;
+}
+
+/* Categorias */
+
+.lista-categorias {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.categoria {
+    min-width: 0;
+    min-height: 100px;
+    padding: 12px 8px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.categoria h3 {
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.categoria.filmes {
+    background: #183f88;
+}
+
+.categoria.personagens {
+    background: #4c1d95;
+}
+
+.categoria.acoes {
+    background: #7c3513;
+}
+
+.categoria.animais {
+    background: #115e70;
+}
+
+.categoria.objetos {
+    background: #831843;
+}
+
+/* Histórico */
+
+.historico ul {
+    list-style: none;
+    margin-top: 20px;
+}
+
+.historico li {
+    padding: 12px;
+    margin-bottom: 8px;
+
+    background: #192449;
+    border-radius: 9px;
+
+    font-size: 13px;
+    color: #cad5f1;
+}
+
+/* =====================================
+   ANIMAÇÕES
+===================================== */
+
+@keyframes girarDado {
+    0% {
+        transform: rotate(-7deg) scale(1);
+    }
+
+    50% {
+        transform: rotate(180deg) scale(1.15);
+    }
+
+    100% {
+        transform: rotate(353deg) scale(1);
+    }
+}
+
+.dado.rolando {
+    animation: girarDado 0.7s ease;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.carta.revelada {
+    animation: aparecer 0.35s ease;
+}
+
+/* =====================================
+   RESPONSIVIDADE - NOTEBOOKS
+===================================== */
+
+@media (max-width: 1250px) {
+
+    .game-layout {
+        grid-template-columns: 210px minmax(0, 1fr);
+    }
+
+    .painel-controles {
+        grid-column: 1 / -1;
+
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        align-items: start;
+    }
+
+    .resultado-rodada {
+        grid-column: 1 / -1;
+    }
+}
+
+/* =====================================
+   RESPONSIVIDADE - TABLETS
+===================================== */
+
+@media (max-width: 850px) {
+
+    .cabecalho {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .menu {
+        justify-content: center;
+    }
+
+    .game-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .painel-controles {
+        grid-column: auto;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .painel-carta {
+        grid-column: 1 / -1;
+    }
+
+    .painel-inferior {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =====================================
+   RESPONSIVIDADE - CELULARES
+===================================== */
+
+@media (max-width: 600px) {
+
+    .container {
+        width: 94%;
+        margin-top: 18px;
+    }
+
+    .logo h1 {
+        font-size: 25px;
+    }
+
+    .menu {
+        width: 100%;
+        gap: 6px;
+    }
+
+    .menu button {
+        flex: 1;
+        font-size: 11px;
+        padding: 10px 6px;
+    }
+
+    .painel-controles {
+        grid-template-columns: 1fr;
+    }
+
+    .painel-carta {
+        grid-column: auto;
+    }
+
+    .tabuleiro {
+        min-height: 290px;
+        padding: 7px;
+        gap: 3px;
+        grid-template-rows: repeat(5, minmax(45px, 1fr));
+    }
+
+    .casa {
+        min-height: 40px;
+        border-radius: 5px;
+        font-size: 10px;
+    }
+
+    .peca {
+        width: 9px;
+        height: 9px;
+    }
+
+    .lista-categorias {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .cronometro {
+        width: 175px;
+        height: 175px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* =====================================
+   MODAL DE EQUIPES
+===================================== */
+
+.modal-equipes {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+
+    background: rgba(2, 6, 23, 0.85);
+    backdrop-filter: blur(8px);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+}
+
+/* Respeitar o atributo hidden */
+
+.modal-equipes[hidden] {
+    display: none;
+}
+
+.janela-equipes {
+    width: 100%;
+    max-width: 550px;
+    max-height: 90vh;
+
+    overflow-y: auto;
+
+    padding: 28px;
+
+    background: #111a38;
+    border: 1px solid #41538c;
+    border-radius: 20px;
+
+    box-shadow:
+        0 20px 70px rgba(0, 0, 0, 0.6);
+}
+
+/* Cabeçalho */
+
+.editor-cabecalho {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.editor-cabecalho h2 {
+    font-size: 23px;
+}
+
+#fechar-editor-equipes {
+    background: #27365f;
+    border-radius: 9px;
+    padding: 10px 14px;
+}
+
+.editor-descricao {
+    margin: 15px 0 25px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #aab9df;
+}
+
+/* Campos das equipes */
+
+#campos-equipes {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.linha-edicao-equipe {
+    display: grid;
+    grid-template-columns: 1fr 60px 40px;
+    align-items: end;
+    gap: 12px;
+
+    padding: 14px;
+    border-radius: 12px;
+
+    background: #1a2548;
+    border: 1px solid #30416c;
+}
+
+.campo-nome-equipe,
+.campo-cor-equipe {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.linha-edicao-equipe label {
+    color: #bdc9e7;
+    font-size: 12px;
+}
+
+.linha-edicao-equipe input[type="text"] {
+    width: 100%;
+    min-width: 0;
+
+    padding: 11px;
+    border-radius: 8px;
+
+    background: #0e1732;
+    border: 1px solid #40528b;
+
+    color: white;
+    font-size: 14px;
+}
+
+.linha-edicao-equipe input[type="color"] {
+    width: 100%;
+    height: 40px;
+
+    padding: 3px;
+    cursor: pointer;
+
+    background: #0e1732;
+    border: 1px solid #40528b;
+    border-radius: 8px;
+}
+
+.remover-equipe-editor {
+    height: 40px;
+    background: #451c31;
+    color: #fda4af;
+    border-radius: 8px;
+}
+
+/* Avisos */
+
+#aviso-editor-equipes {
+    min-height: 20px;
+    margin-top: 12px;
+
+    font-size: 13px;
+    color: #fda4af;
+}
+
+/* Adicionar equipe */
+
+#adicionar-equipe-editor {
+    width: 100%;
+    margin-top: 8px;
+
+    padding: 13px;
+    border-radius: 10px;
+
+    background: #242f5c;
+    border: 1px dashed #6477b6;
+
+    font-weight: bold;
+}
+
+#adicionar-equipe-editor:disabled {
+    opacity: 0.4;
+}
+
+/* Rodapé */
+
+.editor-acoes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+
+    margin-top: 20px;
+}
+
+.editor-acoes button {
+    padding: 15px;
+    border-radius: 10px;
+    font-weight: bold;
+}
+
+#cancelar-editor-equipes {
+    background: #26345b;
+}
+
+#salvar-equipes {
+    background: linear-gradient(
+        135deg,
+        #2563eb,
+        #7c3aed
+    );
+}
+
+/* Responsividade */
+
+@media (max-width: 480px) {
+
+    .janela-equipes {
+        padding: 18px;
+    }
+
+    .editor-cabecalho h2 {
+        font-size: 19px;
+    }
+
+    .linha-edicao-equipe {
+        grid-template-columns: 1fr 50px 36px;
+        gap: 7px;
+        padding: 10px;
+    }
+}
